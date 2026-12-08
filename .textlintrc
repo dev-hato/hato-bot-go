@@ -15,9 +15,7 @@
         // アラビア数字の桁数は2桁まで (false: チェックしない)
         "max_arabic_numeral_digits": false
     },
-    "ja-hiragana-fukushi": true,
-    "ja-hiragana-hojodoushi": true,
-    "ja-hiragana-keishikimeishi": true,
+    "ja-hiraku": true,
     "no-dead-link": {
         "ignore": [
             "https://platform.openai.com/api-keys",
@@ -28,7 +26,6 @@
             "https://developer.mixi.social/applications"
         ]
     },
-    "no-mixed-zenkaku-and-hankaku-alphabet": true,
     "prefer-tari-tari": true,
     "preset-ja-spacing": {
       "ja-no-space-around-parentheses": false
