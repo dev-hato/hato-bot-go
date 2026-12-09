@@ -4,6 +4,14 @@
   },
   "rules": {
     "@textlint-ja/no-insert-dropping-sa": true,
+    "@textlint-rule/pattern": {
+      "patterns": [
+        {
+          "message": "アルファベットは「半角」で表記します。",
+          "pattern": "/[ａ-ｚ]+/"
+        }
+      ]
+    },
     "@proofdict/proofdict": {
       "dictURL": "https://azu.github.io/proof-dictionary/"
     },
@@ -15,7 +23,13 @@
         // アラビア数字の桁数は2桁まで (false: チェックしない)
         "max_arabic_numeral_digits": false
     },
-    "ja-hiraku": true,
+    "ja-hiragana-fukushi": true,
+    "ja-hiraku": {
+      "fukushi": false,
+      "hojodoushi": {
+        "致し": true
+      }
+    },
     "no-dead-link": {
         "ignore": [
             "https://platform.openai.com/api-keys",
