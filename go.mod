@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/cockroachdb/errors v1.14.0
-	github.com/coder/websocket v1.8.16
+	github.com/coder/websocket v1.8.17
 	github.com/google/go-cmp v0.7.0
 	github.com/mixigroup/mixi2-application-sdk-go v1.2.0
 	go.uber.org/mock v0.6.0
