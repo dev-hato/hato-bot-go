@@ -44,11 +44,11 @@ Goから直接起動する場合はシェルの環境変数として渡します
 
 リポジトリのルートから、使用するサービスに対応したコマンドを1つ実行します。
 
-| 接続先 | 直接起動 | 実行ファイルの作成 |
-| --- | --- | --- |
-| CLI | 上の実行例を参照 | `go build -o hato-bot-go ./cmd/cli` |
+| 接続先  | 直接起動                   | 実行ファイルの作成                                      |
+| ------- | -------------------------- | ------------------------------------------------------- |
+| CLI     | 上の実行例を参照           | `go build -o hato-bot-go ./cmd/cli`                     |
 | Misskey | `go run ./cmd/misskey_bot` | `go build -o hato-bot-go-misskey-bot ./cmd/misskey_bot` |
-| mixi2 | `go run ./cmd/mixi2_bot` | `go build -o hato-bot-go-mixi2-bot ./cmd/mixi2_bot` |
+| mixi2   | `go run ./cmd/mixi2_bot`   | `go build -o hato-bot-go-mixi2-bot ./cmd/mixi2_bot`     |
 
 ### Docker Composeで起動する
 
