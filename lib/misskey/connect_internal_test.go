@@ -44,6 +44,20 @@ func startConnectTestServer(t *testing.T) (wsURL *url.URL, received <-chan conne
 	return wsURL, got
 }
 
+// waitForConnectFrame 再接続で古い接続を閉じる前に、サーバーが購読フレームを読み終えるのを待つ。
+func waitForConnectFrame(t *testing.T, received <-chan connectFrame) connectFrame {
+	t.Helper()
+
+	var frame connectFrame
+	select {
+	case frame = <-received:
+	case <-time.After(5 * time.Second):
+		t.Fatal("connectフレームがサーバーへ届かなかった")
+	}
+
+	return frame
+}
+
 // newConnectTestBot HTTPクライアントをモックしたテスト用Botを返す
 func newConnectTestBot() *Bot {
 	return NewBotWithClient(&BotSetting{
@@ -74,12 +88,13 @@ func TestConnect(t *testing.T) {
 			var staleConn *websocket.Conn
 
 			if tt.withStaleConn {
-				staleURL, _ := startConnectTestServer(t)
+				staleURL, staleReceived := startConnectTestServer(t)
 
 				if err := bot.connect(ctx, &connectParams{WSURL: staleURL}); err != nil {
 					t.Fatalf("事前のconnect() error = %v", err)
 				}
 
+				waitForConnectFrame(t, staleReceived)
 				staleConn = bot.WSConn
 			}
 
@@ -102,12 +117,7 @@ func TestConnect(t *testing.T) {
 			}
 
 			// サーバーが受け取った購読フレームの中身を検証する
-			var frame connectFrame
-			select {
-			case frame = <-received:
-			case <-time.After(5 * time.Second):
-				t.Fatal("connectフレームがサーバーへ届かなかった")
-			}
+			frame := waitForConnectFrame(t, received)
 
 			frameChecks := []struct {
 				field string
@@ -148,7 +158,7 @@ func TestListenAfterFailedReconnect(t *testing.T) {
 	ctx := t.Context()
 
 	// まず一度は接続に成功させる
-	wsURL, _ := startConnectTestServer(t)
+	wsURL, received := startConnectTestServer(t)
 	bot := newConnectTestBot()
 
 	if err := bot.connect(ctx, &connectParams{WSURL: wsURL}); err != nil {
@@ -158,6 +168,7 @@ func TestListenAfterFailedReconnect(t *testing.T) {
 	if bot.WSConn == nil {
 		t.Fatal("初回connect()後にWSConnがnil")
 	}
+	waitForConnectFrame(t, received)
 
 	// WebSocketへアップグレードせず400を返すサーバーを相手に、再接続を確実に失敗させる
 	httpOnly := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
