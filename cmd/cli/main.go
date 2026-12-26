@@ -11,15 +11,15 @@ import (
 	"hato-bot-go/lib/amesh"
 )
 
+const ameshUsage = `amesh: Displays rain cloud information
+    Usage: go run ./cmd/cli amesh <place>
+    Usage: go run ./cmd/cli amesh "<latitude> <longitude>"
+Note: YAHOO_API_TOKEN environment variable must be set`
+
 // main スタンドアロンモードで実行
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("Usage: go run main.go <command> <params>")
-		fmt.Println("Commands:")
-		fmt.Println("	amesh: Displays amesh, which is rain cloud information")
-		fmt.Println("	       Usage: go run main.go amesh <place name>")
-		fmt.Println("	       Usage: go run main.go amesh <latitude>,<longitude>")
-		fmt.Println("Note: YAHOO_API_TOKEN environment variable must be set")
+		fmt.Println(ameshUsage)
 		os.Exit(1)
 	}
 
@@ -28,10 +28,7 @@ func main() {
 	switch command {
 	case "amesh":
 		if len(os.Args) < 3 {
-			fmt.Println("amesh: Displays amesh, which is rain cloud information")
-			fmt.Println("Usage: go run main.go amesh <place name>")
-			fmt.Println("Usage: go run main.go amesh <latitude>,<longitude>")
-			fmt.Println("Note: YAHOO_API_TOKEN environment variable must be set")
+			fmt.Println(ameshUsage)
 			os.Exit(1)
 		}
 
