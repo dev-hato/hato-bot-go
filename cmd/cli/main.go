@@ -11,7 +11,6 @@ import (
 	"hato-bot-go/lib/amesh"
 )
 
-// 場所は引数を1つだけ読むため、空白区切りの緯度と経度はまとめて引用する。
 const ameshUsage = `amesh: Displays rain cloud information
     Usage: go run ./cmd/cli amesh <place>
     Usage: go run ./cmd/cli amesh "<latitude> <longitude>"
