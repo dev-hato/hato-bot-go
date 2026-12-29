@@ -73,6 +73,21 @@ uv tool run pre-commit install
 2. [アプリケーション | mixi2 Developer Platform β](https://developer.mixi.social/applications)を開く
 3. アプリケーションを作成
 
+### 4. 環境変数
+
+使用する機能に応じて、次の環境変数を設定してください。Docker Composeで実行する場合は`.env`に記載します。
+
+| 環境変数               | 用途          | 内容                                                             |
+| ---------------------- | ------------- | ---------------------------------------------------------------- |
+| `YAHOO_API_TOKEN`      | 共通          | ジオコーディングに使うYahoo Maps APIのキー                       |
+| `MISSKEY_DOMAIN`       | Misskeyボット | Misskeyインスタンスのドメイン                                    |
+| `MISSKEY_API_TOKEN`    | Misskeyボット | Misskeyで生成したアクセストークン                                |
+| `MIXI2_CLIENT_ID`      | mixi2ボット   | mixi2 Developer Platformで発行したOAuth2クライアントID           |
+| `MIXI2_CLIENT_SECRET`  | mixi2ボット   | mixi2 Developer Platformで発行したOAuth2クライアントシークレット |
+| `MIXI2_TOKEN_URL`      | mixi2ボット   | mixi2 Developer Platformで確認したトークンエンドポイントURL      |
+| `MIXI2_STREAM_ADDRESS` | mixi2ボット   | mixi2 Developer Platformで確認したStreamサーバーアドレス         |
+| `MIXI2_API_ADDRESS`    | mixi2ボット   | mixi2 Developer Platformで確認したmixi2 gRPC APIサーバーアドレス |
+
 ## 使用方法
 
 ### Misskeyボットとして実行

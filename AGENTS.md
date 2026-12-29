@@ -55,25 +55,6 @@ gci write -s default -s standard -s "prefix($(go list -m))" .
   - 将来の拡張に対して柔軟性を保つ
   - 構造体のフィールドには適切な日本語コメントを付ける
 
-# 環境設定
-
-主要な環境変数（`.env`で定義）。
-
-- `MISSKEY_API_TOKEN`, `MISSKEY_DOMAIN`: Misskeyボット統合
-- `MIXI2_STREAM_ADDRESS`: mixi2 Developer Platformで確認したStreamサーバーアドレス
-- `MIXI2_API_ADDRESS`: mixi2 Developer Platformで確認したmixi2 gRPC APIサーバーアドレス
-- `MIXI2_CLIENT_ID`: mixi2 Developer Platformで発行したOAuth2クライアントID
-- `MIXI2_CLIENT_SECRET`: mixi2 Developer Platformで発行したOAuth2クライアントシークレット
-- `MIXI2_TOKEN_URL`: mixi2 Developer Platformで確認したトークンエンドポイントURL
-- `YAHOO_API_TOKEN`: ジオコーディング用Yahoo Maps API
-
-**必要なMisskey API権限**：
-
-- アカウント情報へのアクセス
-- ノートの作成・削除
-- ドライブファイル操作
-- リアクション管理
-
 # セキュリティ
 
 本ボットは、Misskeyやmixi2の書き込み権限のあるトークンを使い、誰でも送れるメンションの本文を扱います。
