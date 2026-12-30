@@ -20,17 +20,6 @@ description: 本リポジトリで作業する際のAIエージェント向け�
 
 セットアップ手順とボットの起動方法（Docker Compose・開発モードの切り替えを含む）は`run-locally`スキルを参照。
 
-### テストとリンティング
-
-```bash
-# 包括的なリンティング実行
-npm run lint
-
-# Goコードのフォーマット
-go mod tidy
-gci write -s default -s standard -s "prefix($(go list -m))" .
-```
-
 ## 脆弱性の報告
 
 - レビューで脆弱性を見つけた場合は、公開のIssueやPRに詳細を書かず、まず報告する。
