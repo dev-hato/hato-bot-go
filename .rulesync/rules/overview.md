@@ -16,12 +16,6 @@ description: 本リポジトリで作業する際のAIエージェント向け�
 `.claude/skills/`、`.agents/skills/`、`.github/skills/`配下のスキルも同様です。
 直接編集せず、`.rulesync/rules/`や`.rulesync/skills/`を編集してから`npx --no-install rulesync generate`を実行してください。
 
-## 概要
-
-これは「hato-bot」の気象レーダー機能のGo実装で、気象庁のデータを使用して気象レーダー画像を生成するameshコマンドを提供します。スタンドアロンプログラムとして実行するか、WebSocketストリーミング接続を使用したMisskeyボット、またはgRPCストリーミング接続を使用したmixi2ボットとして動作させることができます。
-
-**注意**: これは元のPython版hato-botの一部をGoに移植したもので、気象レーダー画像生成とMisskey/mixi2統合に焦点を当てています。
-
 ## 開発コマンド
 
 セットアップ手順とボットの起動方法（Docker Compose・開発モードの切り替えを含む）は`run-locally`スキルを参照。
