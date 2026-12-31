@@ -9,7 +9,9 @@
     "**/package-lock.json",
     "**/CLAUDE.md",
     "**/AGENTS.md",
+    "**/.claude/rules/**",
     "**/.github/copilot-instructions.md",
+    "**/.github/instructions/**",
     "**/.claude/skills/**",
     "**/.agents/skills/**",
     "**/.github/skills/**"
